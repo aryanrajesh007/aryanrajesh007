@@ -4,6 +4,11 @@ A decision framework for assessing legacy platforms and planning modernization t
 
 > **Portfolio disclaimer:** This is a fictional reference case, not a description of a specific employer or customer implementation. All numbers in examples must be treated as placeholders until validated.
 
+## Architecture diagrams
+- [Illustrative current-state architecture](architecture/current-state.md)
+- [Illustrative target-state architecture](architecture/target-state.md)
+- [Architecture overview and decision considerations](architecture/README.md)
+
 ## Objectives
 - Align modernization with business outcomes and product roadmaps.
 - Assess application health, technical debt, cost, risk, and operational constraints.
