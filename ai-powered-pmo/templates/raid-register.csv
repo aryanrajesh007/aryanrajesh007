@@ -1,0 +1,5 @@
+ID,Type,Title,Description,Impact,Probability,Severity,Owner,Mitigation_or_Action,Due_Date,Status,Escalation_Required,Last_Updated,Source_Link
+R-001,Risk,Example risk,Describe uncertainty and potential impact,High,Medium,High,Workstream Lead,Define mitigation and trigger,YYYY-MM-DD,Open,Yes,YYYY-MM-DD,
+I-001,Issue,Example issue,Describe an active problem,Medium,High,High,Project Manager,Document corrective action,YYYY-MM-DD,In Progress,No,YYYY-MM-DD,
+A-001,Assumption,Example assumption,State what is assumed true,Medium,Medium,Medium,Business Owner,Validate assumption,YYYY-MM-DD,Open,No,YYYY-MM-DD,
+D-001,Dependency,Example dependency,Describe prerequisite and consuming team,High,Medium,High,Dependency Owner,Confirm provider commitment,YYYY-MM-DD,At Risk,Yes,YYYY-MM-DD,
