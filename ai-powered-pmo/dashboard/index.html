@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illustrative Program Health Dashboard</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;padding:28px}main{max-width:1180px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:0 0 6px}.muted{color:#64748b;font-size:13px}
+.pill{background:#fff4d6;color:#815b00;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.card,.panel{background:white;border:1px solid #e3e8f0;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0f172a08}
+.metric{font-size:30px;font-weight:750;margin-top:8px}.label{font-size:13px;color:#64748b}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.panel h2{font-size:17px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0f5}th{color:#64748b;font-weight:600}
+.status{font-weight:700}.red{color:#b42318}.amber{color:#a15c00}.green{color:#16794b}
+.bar{height:8px;background:#e8edf4;border-radius:9px;overflow:hidden;min-width:90px}.bar span{display:block;height:100%;background:#5576c9}
+.risk{padding:12px 0;border-bottom:1px solid #edf0f5}.risk:last-child{border:0}.risk strong{font-size:13px}.risk p{margin:5px 0;color:#64748b;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{border:0;border-radius:8px;background:#244a9b;color:white;padding:9px 13px;font-weight:650;cursor:pointer}button.secondary{background:#e8edf6;color:#25334d}
+.note{margin-top:18px;font-size:12px;color:#64748b;line-height:1.5}
+@media(max-width:800px){body{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><h1>Program Health Dashboard</h1><div class="muted">Portfolio view · Sample data · Reporting week 06</div></div><span class="pill">ILLUSTRATIVE DEMO</span></header>
+<section class="cards">
+<div class="card"><div class="label">Overall health</div><div class="metric amber" id="health">AMBER</div><div class="muted">Based on milestone and risk signals</div></div>
+<div class="card"><div class="label">Milestones on track</div><div class="metric" id="ontrack">3 / 5</div><div class="muted">Current forecast status</div></div>
+<div class="card"><div class="label">Open high risks</div><div class="metric" id="highrisks">2</div><div class="muted">Requires active mitigation</div></div>
+<div class="card"><div class="label">Actions overdue</div><div class="metric">3</div><div class="muted">Across illustrative workstreams</div></div>
+</section>
+<div class="actions"><button onclick="setFilter('All')">All workstreams</button><button class="secondary" onclick="setFilter('At Risk')">At risk only</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div>
+<section class="layout">
+<div class="panel"><h2>Milestone outlook</h2><table><thead><tr><th>Workstream</th><th>Milestone</th><th>Forecast</th><th>Status</th></tr></thead><tbody id="milestones"></tbody></table></div>
+<div class="panel"><h2>Priority risks</h2><div id="risks"></div></div>
+</section>
+<div class="panel" style="margin-top:14px"><h2>Delivery progress by workstream</h2><div id="progress"></div></div>
+<p class="note">This dashboard uses hard-coded fictional sample data for demonstration only. Status is a simplified illustration, not a validated project forecast. Replace sample values with approved source-system data and documented definitions before operational use. Do not enter confidential or personal data in this public demo.</p>
+</main>
+<script>
+const milestones=[
+{team:"Platform",name:"API contract sign-off",date:"2026-12-18",status:"On Track",progress:82},
+{team:"Digital",name:"End-to-end test exit",date:"2026-12-22",status:"At Risk",progress:64},
+{team:"Data",name:"Migration rehearsal",date:"2027-01-05",status:"On Track",progress:76},
+{team:"Security",name:"Threat-model approval",date:"2026-12-20",status:"On Track",progress:90},
+{team:"Operations",name:"Support readiness",date:"2027-01-09",status:"At Risk",progress:48}
+];
+const risks=[
+{title:"Integration environment instability",detail:"May delay end-to-end testing · Owner: Platform Lead · Due: Dec 16",level:"High"},
+{title:"Data reconciliation defects",detail:"Could affect migration confidence · Owner: Data Lead · Due: Dec 19",level:"High"},
+{title:"Support coverage not confirmed",detail:"May constrain release readiness · Owner: Operations Lead · Due: Dec 22",level:"Medium"}
+];
+function setFilter(filter){
+ const rows=filter==="All"?milestones:milestones.filter(x=>x.status===filter);
+ document.getElementById("milestones").innerHTML=rows.map(x=>'<tr><td>'+x.team+'</td><td>'+x.name+'</td><td>'+x.date+'</td><td class="status '+(x.status==="On Track"?"green":"amber")+'">'+x.status+'</td></tr>').join("");
+}
+document.getElementById("risks").innerHTML=risks.map(r=>'<div class="risk"><strong>'+r.title+' <span class="'+(r.level==="High"?"red":"amber")+'">· '+r.level+'</span></strong><p>'+r.detail+'</p></div>').join("");
+document.getElementById("progress").innerHTML=milestones.map(x=>'<div style="display:grid;grid-template-columns:120px 1fr 42px;gap:12px;align-items:center;margin:13px 0;font-size:13px"><span>'+x.team+'</span><div class="bar"><span style="width:'+x.progress+'%"></span></div><b>'+x.progress+'%</b></div>').join("");
+setFilter("All");
+</script></body></html>
