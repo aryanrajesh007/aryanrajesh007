@@ -1,0 +1,4 @@
+risk_id,title,probability,impact,owner,mitigation
+RSK-001,Integration environment instability,4,4,Platform Lead,Stabilize environment and run daily smoke tests
+RSK-002,Data reconciliation defects,3,5,Data Lead,Run migration rehearsals and reconcile control totals
+RSK-003,Support coverage not confirmed,3,3,Operations Lead,Confirm roster and escalation coverage
