@@ -15,9 +15,9 @@ This profile shares practical, non-confidential examples and ideas related to en
 ## Portfolio Projects
 
 ### 1. AI-Powered PMO
-An illustrative operating model for AI-assisted program governance, executive reporting, RAID management, and cross-team dependency visibility.
+AI-assisted program governance, executive reporting, RAID management, and cross-team dependency visibility. Includes an interactive sample dashboard and a Python risk-scoring demonstration.
 
-[Explore the AI-Powered PMO project](./ai-powered-pmo/README.md)
+[Explore the AI-Powered PMO project](./ai-powered-pmo/README.md) · [Open dashboard](./ai-powered-pmo/dashboard/index.html)
 
 ### 2. Technology Program Toolkit
 Reusable templates and frameworks for integrated planning, dependency management, agile flow metrics, and governance cadence.
@@ -25,7 +25,7 @@ Reusable templates and frameworks for integrated planning, dependency management
 [Explore the Technology Program Toolkit](./technology-program-toolkit/README.md)
 
 ### 3. Enterprise Modernization Framework
-A decision framework for application assessment, modernization business cases, target-state architecture principles, and incremental migration planning.
+A decision framework for application assessment, modernization business cases, target-state architecture principles, and incremental migration planning. Includes current-state and target-state architecture diagrams.
 
 [Explore the Enterprise Modernization Framework](./enterprise-modernization-framework/README.md)
 
