@@ -1,0 +1,3 @@
+Dependency_ID,Provider_Team,Consumer_Team,Description,Required_By,Committed_Date,Impact_If_Missed,Owner,Status,Contingency,Escalation_Path,Last_Reviewed
+DEP-001,Platform,Digital Product,Example API contract,YYYY-MM-DD,YYYY-MM-DD,Release milestone at risk,Owner Name,At Risk,Agree interim contract,Program Lead,YYYY-MM-DD
+DEP-002,Security,Application Team,Example security review,YYYY-MM-DD,YYYY-MM-DD,Testing entry delayed,Owner Name,Open,Reserve review slot,Workstream Lead,YYYY-MM-DD
