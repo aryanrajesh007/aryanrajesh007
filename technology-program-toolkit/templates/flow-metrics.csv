@@ -1,0 +1,4 @@
+Period,Work_Items_Started,Work_Items_Completed,Average_WIP,Median_Cycle_Time_Days,85th_Percentile_Cycle_Time_Days,Blocked_Time_Days,Notes
+2026-W01,18,16,12,8,15,21,Illustrative data only
+2026-W02,20,19,11,7,13,17,Illustrative data only
+2026-W03,22,20,13,8,16,24,Illustrative data only
