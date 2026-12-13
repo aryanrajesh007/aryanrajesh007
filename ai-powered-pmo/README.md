@@ -4,6 +4,12 @@ A practical operating model for using AI-assisted workflows to improve program g
 
 > **Portfolio disclaimer:** This is a fictional, illustrative reference implementation. It contains no employer, customer, or proprietary information. AI outputs require human review and approval.
 
+## Interactive demonstration
+[Open the sample Program Health Dashboard](dashboard/index.html) — filter milestones by status and print the view.
+
+## Risk scoring demonstration
+See the [risk scoring model and instructions](risk-scoring/README.md). The Python example calculates probability × impact scores from fictional CSV data.
+
 ## Business problem
 Large technology programs often rely on fragmented status updates, inconsistent RAID logs, manual executive reporting, and late discovery of cross-team blockers.
 
@@ -28,17 +34,12 @@ Large technology programs often rely on fragmented status updates, inconsistent 
 - Require human approval before publishing reports or changing plans.
 - Track data quality, adoption, and reporting effort.
 
-## Example success measures
-- On-time workstream update rate
-- Percentage of risks with owners and mitigation plans
-- Dependency aging and overdue actions
-- Forecast accuracy for key milestones
-- Time required to prepare weekly status reports
-
 ## Included artifacts
 - [RAID register template](templates/raid-register.csv)
 - [Weekly executive status template](templates/weekly-executive-status.md)
 - [Illustrative workflow](workflow.md)
+- [Interactive dashboard](dashboard/index.html)
+- [Risk scoring model](risk-scoring/README.md)
 
 ## Example AI prompts
 **Weekly synthesis:** “Using only the supplied workstream updates, summarize progress against committed milestones. Separate confirmed facts from assumptions. List the top risks, dependencies, decisions required, owner, and due date. Flag missing or conflicting data; do not invent status.”
